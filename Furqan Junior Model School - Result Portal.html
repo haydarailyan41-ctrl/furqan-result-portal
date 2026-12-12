@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Furqan Junior Model School - Result Portal</title>
+<meta name="claude:search" content="A school online result portal. Students for classes 5 to 10 choose their class and type a roll number to open a marksheet with photo, parents' names, marks, total, percentage, grade and pass or fail. School admin logs in with a password, adds each child by hand with a photo or bulk uploads a CSV or Excel table. Admins log in with their own ID and password, and a boss with a separate password adds or removes admins. Sample data is included.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f6fb;--surface:#fff;--ink:#14213d;--muted:#5b6780;--line:#d9e0ec;--brand:#1d4ed8;--brand-ink:#fff;--ok:#15803d;--bad:#b91c1c;--okbg:#e3f5e9;--badbg:#fde8e8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--surface:#18203a;--ink:#eef2fb;--muted:#9aa7c4;--line:#2c3658;--brand:#6c93ff;--brand-ink:#0e1424;--ok:#5fd18a;--bad:#ff8a8a;--okbg:#17352a;--badbg:#3b1d24}}
+:root[data-theme="dark"]{--bg:#0e1424;--surface:#18203a;--ink:#eef2fb;--muted:#9aa7c4;--line:#2c3658;--brand:#6c93ff;--brand-ink:#0e1424;--ok:#5fd18a;--bad:#ff8a8a;--okbg:#17352a;--badbg:#3b1d24}
+html{scroll-padding-top:env(safe-area-inset-top,0px);color-scheme:light dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+header{text-align:center;padding:12px 0 20px}
+.crest{width:56px;height:56px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:inline-grid;place-items:center;font-size:28px}
+h1{font-size:1.6rem;margin:10px 0 2px}
+header p{margin:0;color:var(--muted);font-family:system-ui,sans-serif;font-size:.95rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+.hide{display:none!important}
+label{display:block;font-family:system-ui,sans-serif;font-weight:600;margin:10px 0 6px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input,textarea,select{flex:1 1 180px;min-width:0;width:100%;font-size:1rem;padding:11px 13px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif}
+.row input,.row select{width:auto}
+textarea{min-height:150px;font-family:ui-monospace,Menlo,monospace;font-size:.85rem}
+button{font-size:1rem;font-weight:600;padding:12px 22px;border:0;border-radius:8px;background:var(--brand);color:var(--brand-ink);cursor:pointer;font-family:system-ui,sans-serif}
+button.sec{background:none;color:var(--brand);border:1px solid var(--line)}
+button.link{background:none;color:var(--brand);padding:6px;text-decoration:underline}
+input:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--muted);margin:10px 0 0}
+.msg{display:none;margin-top:14px;padding:10px 12px;border-radius:8px;font-family:system-ui,sans-serif}
+.msg.bad{background:var(--badbg);color:var(--bad)}.msg.good{background:var(--okbg);color:var(--ok)}
+.who{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}
+.who h2{margin:0;font-size:1.3rem}
+.who span{font-family:system-ui,sans-serif;color:var(--muted);font-size:.9rem}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif}
+th,td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:.85rem;color:var(--muted);font-weight:600}
+td.n,th.n{text-align:right}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:16px 0 4px;font-family:system-ui,sans-serif}
+.sum div{border:1px solid var(--line);border-radius:8px;padding:10px}
+.sum small{display:block;color:var(--muted)}
+.sum b{font-size:1.25rem}
+.status{margin-top:12px;padding:12px;border-radius:8px;text-align:center;font-weight:700;font-family:system-ui,sans-serif}
+.pass{background:var(--okbg);color:var(--ok)}.fail{background:var(--badbg);color:var(--bad)}
+.actions{margin-top:14px;text-align:center}
+h3{margin:0 0 4px;font-size:1.15rem}
+footer{text-align:center;color:var(--muted);font-family:system-ui,sans-serif;font-size:.8rem;margin-top:22px}
+.sh{text-align:center;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:12px}
+.sh h2{margin:0;font-size:1.35rem}
+.sh p{margin:2px 0 0;font-family:system-ui,sans-serif;color:var(--muted);font-size:.9rem}
+.prof{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+.ph{width:96px;height:120px;border:1px solid var(--line);border-radius:6px;object-fit:cover;flex:none;background:var(--bg);display:grid;place-items:center;font-size:2rem;color:var(--muted)}
+.det{flex:1;min-width:0;font-family:system-ui,sans-serif;font-size:.9rem;display:grid;grid-template-columns:auto 1fr;gap:3px 10px}
+.det b{color:var(--muted);font-weight:600}
+.sign{display:flex;justify-content:space-between;margin-top:36px;font-family:system-ui,sans-serif;font-size:.8rem;color:var(--muted)}
+.sign span{border-top:1px solid var(--line);padding-top:4px;min-width:110px;text-align:center}
+.slist{margin-top:12px;font-family:system-ui,sans-serif}
+.srow{display:flex;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.srow span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srow button{padding:6px 10px;font-size:.85rem}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+hr.d{border:0;border-top:1px solid var(--line);margin:20px 0}
+.mrow{display:grid;grid-template-columns:1fr 84px 84px;gap:8px;align-items:center;margin-top:6px;font-family:system-ui,sans-serif;font-size:.9rem}
+.pv{width:72px;height:90px;object-fit:cover;border:1px solid var(--line);border-radius:6px;margin-top:6px}
+@media print{header,#form,.actions,footer,#admin,#login{display:none}body{background:#fff}.card{border:0}}
+</style><style>artifact-sync,artifact-local{display:contents}</style>
+<style>artifact-sync,artifact-local{display:contents}</style></head>
+<body>
+<div class="wrap">
+<header>
+<div class="crest" aria-hidden="true">🎓</div>
+<h1 id="school">Furqan Junior Model School</h1>
+<p id="exam"></p>
+</header>
+
+<div class="card" id="form">
+<label for="cls" style="margin-top:0">Class</label>
+<select id="cls"><option value="5">Class 5</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10" selected="">Class 10</option></select>
+<label for="roll">Roll number</label>
+<div class="row">
+<input id="roll" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 1001">
+<button id="go" type="button">Open result</button>
+</div>
+<div class="msg bad" id="err" role="alert"></div>
+</div>
+
+<div class="card hide" id="result" aria-live="polite">
+<div class="sh"><h2 id="sname"></h2><p id="sexam"></p><p>Marksheet</p></div>
+<div class="prof"><img id="phImg" class="ph hide" alt="Student photo"><div id="phNo" class="ph">👤</div><div class="det" id="det"></div></div>
+<div class="tablewrap"><table>
+<thead><tr><th>Subject</th><th class="n">Total</th><th class="n">Obtained</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+<div class="sum">
+<div><small>Total</small><b id="tot"></b></div>
+<div><small>Percentage</small><b id="pct"></b></div>
+<div><small>Grade</small><b id="grd"></b></div>
+</div>
+<div class="status" id="stat"></div>
+<div class="sign"><span>Class teacher</span><span>Principal</span></div>
+<div class="actions"><button class="link" id="back" type="button">Check another roll number</button></div>
+</div>
+
+<div class="card hide" id="login">
+<h3 id="ltitle">Admin login</h3>
+<div id="idbox"><label for="lid">Admin ID</label><input id="lid" type="text" autocomplete="username" autocapitalize="none"></div>
+<label for="pw" id="pwlabel">Password</label>
+<input id="pw" type="password" autocomplete="current-password">
+<input id="pw2" class="hide" type="password" placeholder="Repeat password" style="margin-top:8px">
+<div class="row" style="margin-top:12px"><button id="loginbtn" type="button">Log in</button><button class="sec" id="cancel" type="button">Cancel</button></div>
+<p class="hint" id="loginhint"></p>
+<div class="msg bad" id="lerr" role="alert"></div>
+</div>
+
+<div class="card hide" id="boss">
+<h3>Boss panel</h3>
+<p class="hint" style="margin-top:0">Only the boss can add admins, reset an admin's password or remove an admin. Admins cannot change their own password.</p>
+<div id="alist" class="slist"></div>
+<hr class="d">
+<h3 id="atitle">Add an admin</h3>
+<div class="sgrid">
+<div><label for="aId">Admin ID (used to log in)</label><input id="aId" type="text" autocapitalize="none"></div>
+<div><label for="aName">Full name</label><input id="aName" type="text"></div>
+<div><label for="aRole">Post</label><input id="aRole" type="text" placeholder="Clerk, Teacher"></div>
+<div><label for="aPhone">Phone</label><input id="aPhone" type="tel"></div>
+<div><label for="aEmail">Email</label><input id="aEmail" type="email"></div>
+<div><label for="aJoin">Joining date</label><input id="aJoin" type="date"></div>
+</div>
+<label for="aAddr">Address</label><input id="aAddr" type="text">
+<label for="aNote">Other details</label><input id="aNote" type="text">
+<label for="aPass" id="aPassL">Admin password (at least 6 characters)</label><input id="aPass" type="password" autocomplete="new-password">
+<div class="row" style="margin-top:14px"><button id="aSave" type="button">Save admin</button><button class="sec" id="aNew" type="button">Clear form</button></div>
+<div class="msg" id="aberr" role="alert"></div>
+<hr class="d">
+<h3>Boss password</h3>
+<input id="bNew" type="password" autocomplete="new-password" placeholder="New boss password">
+<input id="bNew2" type="password" autocomplete="new-password" placeholder="Repeat new password" style="margin-top:8px">
+<div class="row" style="margin-top:10px"><button class="sec" id="bSave" type="button">Change boss password</button></div>
+<div class="row" style="margin-top:14px"><button id="toAdmin" type="button">Open results admin</button><button class="sec" id="bOut" type="button">Log out</button></div>
+<div class="msg" id="bberr" role="alert"></div>
+</div>
+
+<div class="card hide" id="admin">
+<h3>Upload results</h3>
+<p class="hint" id="whoami" style="margin-top:0"></p>
+<label for="acls">Class</label>
+<select id="acls"><option value="5">Class 5</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10" selected="">Class 10</option></select>
+<div id="slist" class="slist"></div>
+<hr class="d">
+<h3>Subjects for each class</h3>
+<p class="hint" style="margin-top:0">Write the subjects you want for a class (separate with commas), then press Apply to all. Every new marksheet in that class will start with these subjects. Students already saved keep their own subjects.</p>
+<div id="csubs"></div>
+<div class="msg" id="csErr" role="alert"></div>
+<hr class="d">
+<h3 id="ftitle">Add a student</h3>
+<div class="sgrid">
+<div><label for="fRoll">Roll number</label><input id="fRoll" type="text"></div>
+<div><label for="fSec">Section</label><input id="fSec" type="text" placeholder="A"></div>
+</div>
+<label for="fName">Student name</label><input id="fName" type="text">
+<div class="sgrid">
+<div><label for="fFather">Father's name</label><input id="fFather" type="text"></div>
+<div><label for="fMother">Mother's name</label><input id="fMother" type="text"></div>
+<div><label for="fDob">Date of birth</label><input id="fDob" type="date"></div>
+<div><label for="fGender">Gender</label><select id="fGender"><option value="">Select</option><option>Male</option><option>Female</option></select></div>
+</div>
+<label for="fAddr">Address</label><input id="fAddr" type="text">
+<label for="fPhoto">Photo</label><input id="fPhoto" type="file" accept="image/*"><img id="fPv" class="pv hide" alt="Photo preview">
+<label for="fSubj">Subjects (separate with commas)</label><input id="fSubj" type="text">
+<div id="fMarks"></div>
+<div class="row" style="margin-top:14px"><button id="fSave" type="button">Save student</button><button class="sec" id="fNew" type="button">Clear form</button></div>
+<div class="msg" id="ferr" role="alert"></div>
+<hr class="d">
+<h3>Bulk upload (CSV or Excel)</h3>
+<p class="hint" style="margin-top:0">For the class chosen above. First row = headings: <b>roll, name, section</b> then one column per subject. Optional extra columns: father, mother, dob, gender, address. Students are added or updated by roll number; their photos stay.</p>
+<textarea id="csv" spellcheck="false" placeholder="roll,name,section,father,English,Maths,Science
+1001,Aarav Sharma,A,Rajesh Sharma,78,85,81"></textarea>
+<div class="row" style="margin-top:8px">
+<div style="flex:1 1 150px"><label for="fileIn">Or load a CSV file</label><input id="fileIn" type="file" accept=".csv,.txt,.tsv"></div>
+</div>
+<div class="row">
+<div style="flex:1 1 120px"><label for="maxm">Default total per subject</label><input id="maxm" type="number" min="1"></div>
+<div style="flex:1 1 120px"><label for="passm">Pass marks (for that total)</label><input id="passm" type="number" min="0"></div>
+</div>
+<hr class="d">
+<h3>Settings</h3>
+<label for="schoolIn">School name</label>
+<input id="schoolIn" type="text">
+<label for="examIn">Exam title</label>
+<input id="examIn" type="text">
+<div class="row" style="margin-top:14px"><button id="save" type="button">Save settings and bulk upload</button><button class="sec hide" id="toBoss" type="button">Back to boss panel</button><button class="sec" id="logout" type="button">Log out</button></div>
+<p class="hint" id="count"></p>
+<div class="msg" id="aerr" role="alert"></div>
+</div>
+
+<footer>If your result is wrong, contact the school office.<br><button class="link" id="adminlink" type="button">Admin</button><button class="link" id="bosslink" type="button">Boss</button></footer>
+</div>
+
+<script type="application/json" id="data">{"school":"Furqan Junior Model School","exam":"Annual Examination 2026","max":100,"pass":33,"classes":{"5":{"subjects":["English","Maths","EVS"],"students":{}},"10":{"subjects":["English","Mathematics","Science","Social Studies","Computer"],"students":{}}},"admins":[{"id":"abdullah22","name":"Abdullah","role":"","phone":"","email":"","joined":"","address":"","note":"","pwHash":"e201893213b0d47abcfd0b3a82ff088e66ac11dbcc83d53fbdc68eb31434db51"}],"bossHash":"e4012916ffe09a2350ecfd8a520dc5cea2cd7ff198d466984185f97cf4c0f6c4"}</script>
+<script>
+var SRC=document.documentElement.outerHTML;
+var D=JSON.parse(document.getElementById("data").textContent);
+if(!D.admins){D.admins=[];if(D.pwHash)D.admins.push({id:"admin",name:"Admin",pwHash:D.pwHash})}delete D.pwHash;
+var authed=false,setupMode=false,changeMode=false;
+function $(i){return document.getElementById(i)}
+function msg(id,t,good){var e=$(id);e.textContent=t;e.className="msg "+(good?"good":"bad");e.style.display=t?"block":"none"}
+function grade(p){return p>=90?"A+":p>=80?"A":p>=70?"B":p>=60?"C":p>=50?"D":p>=D.pass/D.max*100?"E":"F"}
+function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode("rp:"+s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")})}
+
+$("exam").textContent=D.exam;$("school").textContent=D.school||"School Result Portal";
+function show(){
+var cn=$("cls").value,C=D.classes[cn]||{subjects:[],students:{}},r=$("roll").value.trim(),s=C.students[r];
+$("result").classList.add("hide");
+if(!r){msg("err","Enter your roll number.");return}
+if(!s){msg("err","No result found for Class "+cn+", roll number "+r+". Check the class and number and try again.");return}
+msg("err","");sheet(cn,r)}
+function dmy(v){var a=(v||"").split("-");return a.length==3?a[2]+"-"+a[1]+"-"+a[0]:v}
+function sheet(cn,r){var C=D.classes[cn],s=C.students[r],subs=s.subs||C.subjects||[];
+var tot=0,mt=0,fail=false,h="";
+s.marks.forEach(function(m,i){var t=s.maxes&&s.maxes[i]?s.maxes[i]:D.max,bad=m<D.pass/D.max*t;tot+=m;mt+=t;if(bad)fail=true;
+h+="<tr><td></td><td class='n'>"+t+"</td><td class='n'"+(bad?" style='color:var(--bad)'":"")+">"+m+"</td></tr>"});
+$("rows").innerHTML=h;
+Array.prototype.forEach.call($("rows").rows,function(row,i){row.cells[0].textContent=subs[i]});
+var max=mt,p=tot/max*100;
+$("sname").textContent=D.school||"School Result Portal";$("sexam").textContent=D.exam;
+var fl=[["Name",s.name],["Father's name",s.father],["Mother's name",s.mother],["Date of birth",dmy(s.dob)],["Gender",s.gender],["Class","Class "+cn+(s.cls?" - "+s.cls:"")],["Roll no.",r],["Address",s.address]],dt=$("det");dt.textContent="";
+fl.forEach(function(x){if(!x[1])return;var a=document.createElement("b"),b=document.createElement("span");a.textContent=x[0];b.textContent=x[1];dt.appendChild(a);dt.appendChild(b)});
+$("phImg").classList.toggle("hide",!s.photo);$("phNo").classList.toggle("hide",!!s.photo);if(s.photo)$("phImg").src=s.photo;
+$("tot").textContent=tot+" / "+max;$("pct").textContent=p.toFixed(1)+"%";$("grd").textContent=fail?"F":grade(p);
+var st=$("stat");st.textContent=fail?"Result: Fail":"Result: Pass";st.className="status "+(fail?"fail":"pass");
+$("form").classList.add("hide");$("admin").classList.add("hide");$("result").classList.remove("hide");
+$("back").textContent=authed?"Back to admin":"Check another roll number";
+}
+$("go").addEventListener("click",show);
+$("roll").addEventListener("keydown",function(e){if(e.key==="Enter")show()});
+$("back").addEventListener("click",function(){$("result").classList.add("hide");if(authed){$("admin").classList.remove("hide");return}$("form").classList.remove("hide");$("roll").value="";$("roll").focus()});
+
+// ---------- Admin ----------
+var mode="admin",who="",isBoss=false;
+function openLogin(m){mode=m;setupMode=m==="boss"&&!D.bossHash;
+["form","result","admin","boss"].forEach(function(i){$(i).classList.add("hide")});$("login").classList.remove("hide");
+$("lid").value="";$("pw").value="";$("pw2").value="";msg("lerr","");
+$("ltitle").textContent=m==="boss"?"Boss login":"Admin login";
+$("idbox").classList.toggle("hide",m==="boss");
+$("pw2").classList.toggle("hide",!setupMode);
+$("pwlabel").textContent=setupMode?"Create boss password":"Password";
+$("loginbtn").textContent=setupMode?"Set boss password":"Log in";
+$("loginhint").textContent=setupMode?"No boss password yet. Choose one (at least 6 characters).":(m==="admin"&&!D.admins.length?"No admins yet. The boss must add an admin first.":"");
+}
+function showCount(){var t=[];for(var k=5;k<=10;k++){var c=D.classes[k];t.push("Class "+k+": "+(c?Object.keys(c.students).length:0))}$("count").textContent="Students online: "+t.join(", ")}
+function closeAll(){authed=false;isBoss=false;who="";try{sessionStorage.removeItem("rpA");sessionStorage.removeItem("rpB")}catch(e){}["login","admin","boss","result"].forEach(function(i){$(i).classList.add("hide")});$("form").classList.remove("hide")}
+function openAdmin(){
+$("boss").classList.add("hide");$("login").classList.add("hide");$("form").classList.add("hide");$("result").classList.add("hide");$("admin").classList.remove("hide");
+$("maxm").value=D.max;$("passm").value=D.pass;$("examIn").value=D.exam;$("schoolIn").value=D.school||"";
+showCount();renderList();resetForm();buildCsubs();$("whoami").textContent="Logged in as "+who;$("toBoss").classList.toggle("hide",!isBoss);
+msg("aerr","");
+}
+$("adminlink").addEventListener("click",function(){openLogin("admin")});
+$("bosslink").addEventListener("click",function(){openLogin("boss")});
+$("cancel").addEventListener("click",closeAll);
+$("logout").addEventListener("click",closeAll);
+$("pw").addEventListener("keydown",function(e){if(e.key==="Enter")$("loginbtn").click()});
+$("loginbtn").addEventListener("click",function(){
+var p=$("pw").value;
+if(mode==="boss"){
+if(setupMode){
+if(p.length<6){msg("lerr","Password must be at least 6 characters.");return}
+if(p!==$("pw2").value){msg("lerr","The two passwords do not match.");return}
+sha(p).then(function(h){D.bossHash=h;enterBoss(h);publish("Boss password saved.",null,"bberr")});return}
+sha(p).then(function(h){if(h===D.bossHash)enterBoss(h);else msg("lerr","Wrong password.")});return}
+var id=$("lid").value.trim().toLowerCase();
+sha(p).then(function(h){var a=findAdmin(id);if(a&&a.pwHash===h)enterAdmin(a,h);else msg("lerr","Wrong admin ID or password.")});
+});
+$("fileIn").addEventListener("change",function(){
+var f=this.files[0];if(!f)return;var r=new FileReader();
+r.onload=function(){$("csv").value=r.result};r.readAsText(f);
+});
+
+function parse(text){
+var lines=text.split(/\r?\n/).map(function(l){return l.trim()}).filter(Boolean);
+if(lines.length<2)throw new Error("Add a heading row and at least one student.");
+var delim=lines[0].indexOf("\t")>-1?"\t":",";
+var cut=function(l){return l.split(delim).map(function(c){return c.trim().replace(/^"|"$/g,"")})};
+var head=cut(lines[0]);
+if(head.length<4)throw new Error("Need columns: roll, name, class and at least one subject.");
+var meta=["father","mother","dob","gender","address"],subs=[],idx=[],mi={},st={};
+head.slice(3).forEach(function(h,j){var k=h.toLowerCase();if(meta.indexOf(k)>-1)mi[k]=j+3;else{subs.push(h);idx.push(j+3)}});
+if(!subs.length)throw new Error("Add at least one subject column.");
+for(var i=1;i<lines.length;i++){
+var c=cut(lines[i]);
+if(c.length<head.length)throw new Error("Row "+(i+1)+" has too few columns.");
+var m=idx.map(function(j){return Number(c[j])});
+if(m.some(function(x){return isNaN(x)||x<0}))throw new Error("Row "+(i+1)+": marks must be numbers.");
+if(!c[0])throw new Error("Row "+(i+1)+": roll number is empty.");
+var n={name:c[1],cls:c[2],subs:subs,marks:m};
+for(var f in mi)n[f]=c[mi[f]];
+st[c[0]]=n;
+}
+return {subs:subs,st:st};
+}
+$("save").addEventListener("click",function(){
+if(!authed)return;
+var mx=Number($("maxm").value),ps=Number($("passm").value);
+if(!(mx>0)||ps<0||ps>mx){msg("aerr","Check marks per subject and pass marks.");return}
+var txt=$("csv").value.trim();
+if(txt){
+try{var r=parse(txt)}catch(e){msg("aerr",e.message);return}
+for(var k in r.st){if(r.st[k].marks.some(function(x){return x>mx})){msg("aerr","Roll "+k+" has marks above "+mx+".");return}}
+var cn=$("acls").value,C=D.classes[cn]||(D.classes[cn]={subjects:r.subs,students:{}});
+for(var k2 in r.st){var o=C.students[k2]||{},nn=r.st[k2];for(var f in o)if(nn[f]===undefined||nn[f]==="")nn[f]=o[f];C.students[k2]=nn}
+if(!C.subjects||!C.subjects.length)C.subjects=r.subs;
+}
+D.max=mx;D.pass=ps;D.exam=$("examIn").value.trim()||D.exam;D.school=$("schoolIn").value.trim()||D.school;
+publish("Saved. The page will reload with the new results.",null,"aerr");
+});
+
+function buildDoc(){
+var p=new DOMParser().parseFromString("<!DOCTYPE html>"+SRC,"text/html");
+p.getElementById("data").textContent=JSON.stringify(D).replace(/</g,"\\u003c");
+return "<!DOCTYPE html>\n"+p.documentElement.outerHTML;
+}
+function publish(okText,after,errId){
+msg(errId,"Saving...",true);
+if(!window.claude||!claude.use){msg(errId,"Saving is not available here. Open the page from the owner's Claude account.");return}
+claude.use("artifact").then(function(a){
+if(!a){msg(errId,"Saving is not available. Only the page owner (signed in to Claude) can save results.");return}
+return a.publish(buildDoc()).then(function(){msg(errId,okText,true);if(after)after()});
+}).catch(function(e){msg(errId,"Could not save: "+((e&&e.message)||"only the page owner can save results."))});
+}
+var editRoll=null,editCls=null,curPhoto="";
+function subjList(){return $("fSubj").value.split(",").map(function(x){return x.trim()}).filter(Boolean)}
+function curMarks(){return Array.prototype.map.call(document.querySelectorAll("#fMarks .mk"),function(i){return i.value})}
+function curMax(){return Array.prototype.map.call(document.querySelectorAll("#fMarks .mx"),function(i){return i.value})}
+function buildMarks(vals,maxes){var box=$("fMarks");box.textContent="";var subs=subjList();if(!subs.length)return;
+var hd=document.createElement("div");hd.className="mrow";["Subject","Total","Obtained"].forEach(function(t){var s=document.createElement("b");s.textContent=t;hd.appendChild(s)});box.appendChild(hd);
+subs.forEach(function(sn,i){var r=document.createElement("div"),l=document.createElement("label"),a=document.createElement("input"),b=document.createElement("input");
+r.className="mrow";l.style.margin="0";l.textContent=sn;
+a.type="number";a.min=0;a.step="any";a.className="mx";a.id="mx"+i;a.value=maxes&&maxes[i]!==undefined&&maxes[i]!==""?maxes[i]:D.max;a.setAttribute("aria-label",sn+" total marks");
+b.type="number";b.min=0;b.step="any";b.className="mk";b.id="mk"+i;b.value=vals&&vals[i]!=null?vals[i]:"";b.setAttribute("aria-label",sn+" marks obtained");
+l.htmlFor=b.id;r.appendChild(l);r.appendChild(a);r.appendChild(b);box.appendChild(r)})}
+function defSubs(){var C=D.classes[$("acls").value];return C&&C.subjects&&C.subjects.length?C.subjects.join(", "):"English, Maths, Science, Social Studies, Computer"}
+function setPhoto(p){curPhoto=p||"";var im=$("fPv");im.classList.toggle("hide",!curPhoto);if(curPhoto)im.src=curPhoto}
+function resetForm(){editRoll=null;editCls=null;["fRoll","fName","fFather","fMother","fDob","fSec","fAddr","fPhoto"].forEach(function(i){$(i).value=""});$("fGender").value="";$("fSubj").value=defSubs();buildMarks();setPhoto("");$("ftitle").textContent="Add a student";msg("ferr","")}
+function renderList(){var C=D.classes[$("acls").value],box=$("slist");box.textContent="";var rolls=C?Object.keys(C.students):[];
+if(!rolls.length){var p=document.createElement("p");p.className="hint";p.textContent="No students in this class yet.";box.appendChild(p);return}
+rolls.sort(function(a,b){return a.localeCompare(b,undefined,{numeric:true})});
+rolls.forEach(function(r){var row=document.createElement("div"),sp=document.createElement("span");row.className="srow";sp.textContent=r+" - "+C.students[r].name;row.appendChild(sp);
+[["view","View"],["edit","Edit"],["del","Delete"]].forEach(function(a){var b=document.createElement("button");b.type="button";b.className="sec";b.textContent=a[1];b.dataset.act=a[0];b.dataset.roll=r;row.appendChild(b)});
+box.appendChild(row)})}
+function loadEdit(cn,r){var C=D.classes[cn],s=C.students[r];editRoll=r;editCls=cn;$("acls").value=cn;
+$("fRoll").value=r;$("fName").value=s.name||"";$("fFather").value=s.father||"";$("fMother").value=s.mother||"";$("fDob").value=s.dob||"";$("fGender").value=s.gender||"";$("fSec").value=s.cls||"";$("fAddr").value=s.address||"";
+$("fSubj").value=(s.subs||C.subjects||[]).join(", ");buildMarks(s.marks,s.maxes);setPhoto(s.photo);
+$("ftitle").textContent="Edit student: "+s.name;msg("ferr","");$("ftitle").scrollIntoView()}
+$("slist").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var cn=$("acls").value,r=b.dataset.roll,C=D.classes[cn];
+if(b.dataset.act==="view")sheet(cn,r);
+else if(b.dataset.act==="edit")loadEdit(cn,r);
+else if(b.dataset.act==="del"){if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Sure?";return}delete C.students[r];publish("Student deleted.",renderList,"aerr")}});
+$("acls").addEventListener("change",function(){resetForm();renderList()});
+$("fSubj").addEventListener("input",function(){buildMarks(curMarks(),curMax())});
+$("fNew").addEventListener("click",resetForm);
+$("fPhoto").addEventListener("change",function(){var f=this.files[0];if(!f)return;var fr=new FileReader();
+fr.onload=function(){var img=new Image();img.onload=function(){var cw=240,ch=300,sc=Math.max(cw/img.width,ch/img.height),sw=cw/sc,sh=ch/sc,cv=document.createElement("canvas");cv.width=cw;cv.height=ch;
+cv.getContext("2d").drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,0,0,cw,ch);setPhoto(cv.toDataURL("image/jpeg",0.8))};
+img.onerror=function(){msg("ferr","Could not read that photo. Use a JPG or PNG.")};img.src=fr.result};fr.readAsDataURL(f)});
+$("fSave").addEventListener("click",function(){
+if(!authed)return;
+var cn=$("acls").value,roll=$("fRoll").value.trim(),name=$("fName").value.trim(),subs=subjList(),mk=curMarks(),marks=[];
+if(!roll||!name){msg("ferr","Roll number and student name are required.");return}
+if(!subs.length){msg("ferr","Add at least one subject.");return}
+var mxs=curMax(),maxes=[];
+for(var i=0;i<mk.length;i++){var v=Number(mk[i]),t=Number(mxs[i]);if(mxs[i]===""||isNaN(t)||t<=0){msg("ferr","Enter the total marks for "+subs[i]+".");return}if(mk[i]===""||isNaN(v)||v<0||v>t){msg("ferr","Marks for "+subs[i]+" must be between 0 and "+t+".");return}marks.push(v);maxes.push(t)}
+var C=D.classes[cn]||(D.classes[cn]={subjects:subs,students:{}});
+var same=editRoll!==null&&editCls===cn;
+if(C.students[roll]&&!(same&&editRoll===roll)){msg("ferr","Roll number "+roll+" already exists in Class "+cn+". Use Edit on that student.");return}
+if(same&&editRoll!==roll)delete C.students[editRoll];
+C.students[roll]={name:name,father:$("fFather").value.trim(),mother:$("fMother").value.trim(),dob:$("fDob").value,gender:$("fGender").value,cls:$("fSec").value.trim(),address:$("fAddr").value.trim(),photo:curPhoto,subs:subs,maxes:maxes,marks:marks};
+publish("Student saved.",function(){resetForm();renderList()},"ferr");
+});
+function buildCsubs(){var box=$("csubs");box.textContent="";
+for(var k=5;k<=10;k++){(function(k){var C=D.classes[k],row=document.createElement("div"),l=document.createElement("label"),inp=document.createElement("input"),b=document.createElement("button");
+inp.type="text";inp.id="cs"+k;inp.value=C&&C.subjects&&C.subjects.length?C.subjects.join(", "):"";inp.placeholder="English, Maths, Science";
+l.textContent="Class "+k;l.htmlFor=inp.id;b.type="button";b.textContent="Apply to all";b.className="sec";b.style.marginTop="6px";
+b.addEventListener("click",function(){applySubs(k)});
+row.appendChild(l);row.appendChild(inp);row.appendChild(b);box.appendChild(row)})(k)}}
+function applySubs(k){if(!authed)return;
+var list=$("cs"+k).value.split(",").map(function(x){return x.trim()}).filter(Boolean);
+if(!list.length){msg("csErr","Write at least one subject for Class "+k+".");return}
+var C=D.classes[k]||(D.classes[k]={subjects:[],students:{}}),old=C.subjects||[];
+for(var r in C.students)if(!C.students[r].subs)C.students[r].subs=old.slice();
+C.subjects=list;
+publish("Class "+k+": subjects applied. Every new marksheet in this class will use them.",resetForm,"csErr");
+}
+function findAdmin(id){return D.admins.filter(function(a){return a.id===id})[0]}
+function enterAdmin(a,h){authed=true;isBoss=false;who=a.name+" ("+a.id+")";try{sessionStorage.setItem("rpA",JSON.stringify({id:a.id,h:h}))}catch(e){}openAdmin()}
+function enterBoss(h){isBoss=true;try{sessionStorage.setItem("rpB",h)}catch(e){}openBoss()}
+function openBoss(){if(!isBoss)return;authed=false;["login","form","result","admin"].forEach(function(i){$(i).classList.add("hide")});$("boss").classList.remove("hide");renderAdmins();resetAdminForm();msg("bberr","")}
+function renderAdmins(){var box=$("alist");box.textContent="";
+if(!D.admins.length){var p=document.createElement("p");p.className="hint";p.textContent="No admins yet. Add one below.";box.appendChild(p);return}
+D.admins.forEach(function(a){var row=document.createElement("div"),sp=document.createElement("span");row.className="srow";
+sp.textContent=a.name+" ("+a.id+")"+(a.role?" - "+a.role:"")+(a.phone?" - "+a.phone:"");row.appendChild(sp);
+[["edit","Edit"],["del","Remove"]].forEach(function(x){var b=document.createElement("button");b.type="button";b.className="sec";b.textContent=x[1];b.dataset.act=x[0];b.dataset.id=a.id;row.appendChild(b)});
+box.appendChild(row)})}
+function resetAdminForm(){["aId","aName","aRole","aPhone","aEmail","aJoin","aAddr","aNote","aPass"].forEach(function(i){$(i).value=""});$("aId").readOnly=false;$("atitle").textContent="Add an admin";$("aPassL").textContent="Admin password (at least 6 characters)";msg("aberr","")}
+$("alist").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||!isBoss)return;var a=findAdmin(b.dataset.id);if(!a)return;
+if(b.dataset.act==="edit"){$("aId").value=a.id;$("aId").readOnly=true;$("aName").value=a.name||"";$("aRole").value=a.role||"";$("aPhone").value=a.phone||"";$("aEmail").value=a.email||"";$("aJoin").value=a.joined||"";$("aAddr").value=a.address||"";$("aNote").value=a.note||"";$("aPass").value="";
+$("atitle").textContent="Edit admin: "+a.name;$("aPassL").textContent="New password (leave empty to keep the old one)";msg("aberr","");$("atitle").scrollIntoView()}
+else if(b.dataset.act==="del"){if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Sure?";return}
+D.admins=D.admins.filter(function(x){return x.id!==a.id});publish("Admin removed.",renderAdmins,"aberr")}});
+$("aNew").addEventListener("click",resetAdminForm);
+$("aSave").addEventListener("click",function(){if(!isBoss)return;
+var id=$("aId").value.trim().toLowerCase(),name=$("aName").value.trim(),pass=$("aPass").value,ex=findAdmin(id),editing=$("aId").readOnly;
+if(!/^[a-z0-9._-]{3,}$/.test(id)){msg("aberr","Admin ID: at least 3 letters or numbers, no spaces.");return}
+if(!name){msg("aberr","Enter the admin's full name.");return}
+if(ex&&!editing){msg("aberr","This admin ID already exists. Use Edit on that admin.");return}
+if((!ex&&pass.length<6)||(pass&&pass.length<6)){msg("aberr","Password must be at least 6 characters.");return}
+function done(h){var a=ex||{id:id};a.name=name;a.role=$("aRole").value.trim();a.phone=$("aPhone").value.trim();a.email=$("aEmail").value.trim();a.joined=$("aJoin").value;a.address=$("aAddr").value.trim();a.note=$("aNote").value.trim();if(h)a.pwHash=h;if(!ex)D.admins.push(a);
+publish("Admin saved.",function(){resetAdminForm();renderAdmins()},"aberr")}
+if(pass)sha(pass).then(done);else done();
+});
+$("bSave").addEventListener("click",function(){if(!isBoss)return;var p=$("bNew").value;
+if(p.length<6){msg("bberr","Boss password must be at least 6 characters.");return}
+if(p!==$("bNew2").value){msg("bberr","The two passwords do not match.");return}
+sha(p).then(function(h){D.bossHash=h;try{sessionStorage.setItem("rpB",h)}catch(e){}$("bNew").value="";$("bNew2").value="";publish("Boss password changed.",null,"bberr")})});
+$("toAdmin").addEventListener("click",function(){if(!isBoss)return;authed=true;who="Boss";openAdmin()});
+$("toBoss").addEventListener("click",openBoss);
+$("bOut").addEventListener("click",closeAll);
+try{var sa=JSON.parse(sessionStorage.getItem("rpA")||"null"),sb=sessionStorage.getItem("rpB");
+if(sb&&D.bossHash&&sb===D.bossHash){isBoss=true;openBoss()}
+else if(sa&&sa.id){var a0=findAdmin(sa.id);if(a0&&a0.pwHash===sa.h){authed=true;who=a0.name+" ("+a0.id+")";openAdmin()}}}catch(e){}
+</script></body></html>
